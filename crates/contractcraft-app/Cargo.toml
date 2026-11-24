@@ -6,6 +6,10 @@ edition.workspace = true
 license.workspace = true
 authors.workspace = true
 
+[lib]
+name = "contractcraft_app"
+path = "src/lib.rs"
+
 [[bin]]
 name = "contractcraft-app"
 path = "src/main.rs"
