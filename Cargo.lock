@@ -814,6 +814,7 @@ name = "craft-biz-ui"
 version = "0.1.0"
 dependencies = [
  "craft-biz",
+ "dejavu",
  "eframe",
  "egui",
  "egui_gantt",
@@ -886,6 +887,12 @@ dependencies = [
  "quote",
  "syn 2.0.119",
 ]
+
+[[package]]
+name = "dejavu"
+version = "2.37.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "017b75b5fbc5806d490da36acc5c4d0e4ae1b69890d02f24c268da971813fbc1"
 
 [[package]]
 name = "der"
