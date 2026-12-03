@@ -10,3 +10,5 @@
 *.pdf
 *.typ
 /dist
+HANDOVER.md
+HANDOVER_*.md
