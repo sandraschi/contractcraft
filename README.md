@@ -13,7 +13,7 @@
 
 Contract templates, review workflow, redlines, a clause risk scan, tamper-evident seals and notice deadlines for a small Austrian business. One SQLite file, one binary that is both CLI and MCP server. Part of the back-office craft suite (replaces Word templates in a folder, ad-hoc review mails and the "when can we cancel this?" spreadsheet).
 
-Status: **v0.2.0** (store + CLI + MCP + desktop window, tested). Synthetic demo data only. **Not legal advice**: the risk scan points a human reviewer at clauses, nothing more.
+Status: **v0.2.0** (store + CLI + MCP + desktop window + embeddable `contractcraft-app` lib + NSIS installer & `.mcpb` bundle published on GitHub Releases, tested). Synthetic demo data only. **Not legal advice**: the risk scan points a human reviewer at clauses, nothing more.
 
 - How to use it day to day: [HELP.md](HELP.md)
 - What it is for and where it stops: [docs/PRD.md](docs/PRD.md)
@@ -64,7 +64,7 @@ Database: `--db PATH`, else `$CONTRACTCRAFT_DB`, else `%LOCALAPPDATA%\contractcr
 
 ## Desktop window
 
-`contractcraft-app` is the window, laid out like a contract lifecycle tool. Every action goes through the same dispatch as CLI and MCP; all 17 tools have a place in it (checked by a test).
+`contractcraft-app` is the window, laid out like a contract lifecycle tool. Every action goes through the same dispatch as CLI and MCP; all 18 tools have a place in it (checked by a test). Also exposes `contractcraft-app` as an embeddable library for SMBCraft.
 
 - **Pipeline:** kanban by status (draft, under review, pending signature, executed, ended) with KPI tiles for active annual value, open work, high risks and deadlines inside 60 days. Dragging a card changes the status; only allowed steps are accepted, and executing is refused with "seal version N first" until the current version is sealed. Executing, terminating and cancelling ask for confirmation.
 - **All contracts:** sortable, filterable table with status, annual value, risk count and next deadline.
@@ -86,7 +86,7 @@ contractcraft-app --select C-2026-003 --view 1
 { "mcpServers": { "contractcraft": { "command": "D:/Dev/cargo-target/release/contractcraft.exe", "args": ["mcp", "--allow-path", "D:/Dev/contracts"] } } }
 ```
 
-17 tools, all `contract_*`; see [docs/TOOLS.md](docs/TOOLS.md). Agent actions are logged with actor `agent`.
+18 tools, all `contract_*`; see [docs/TOOLS.md](docs/TOOLS.md). Agent actions are logged with actor `agent`.
 
 ## Build
 
