@@ -1017,10 +1017,10 @@ pub fn drain_inbox(ctx: &mut Ctx) -> Result<Value, String> {
     let mut created = Vec::new();
     let mut rejected = 0usize;
     for ev in events {
-        let outcome = if ev.kind == "candidate.hired" {
-            apply_hired(ctx, &ev.payload)
-        } else {
-            Ok(None)
+        let outcome = match ev.kind.as_str() {
+            "candidate.hired" => apply_hired(ctx, &ev.payload),
+            "contract.requested" => apply_deal_request(ctx, &ev.payload),
+            _ => Ok(None),
         };
         match outcome {
             Ok(Some(number)) => {
@@ -1110,6 +1110,87 @@ fn apply_hired(ctx: &mut Ctx, payload: &Value) -> Result<Option<String>, String>
     Ok(Some(contract.number))
 }
 
+/// `contract.requested` from dealcraft: one draft per deal (marker
+/// `deal:D-<id>` in the title), with the deal's figures in the text and the
+/// term and annual value as contract terms.
+fn apply_deal_request(ctx: &mut Ctx, payload: &Value) -> Result<Option<String>, String> {
+    let deal = payload
+        .get("deal_id")
+        .and_then(Value::as_i64)
+        .ok_or_else(|| "deal_id is required".to_string())?;
+    let party = required_text(payload, "counterparty")?;
+    let marker = format!("deal:D-{deal}");
+    if !ctx.db.contracts(None, Some(&marker)).map_err(e)?.is_empty() {
+        return Ok(None);
+    }
+    let title = optional_text(payload, "title").unwrap_or("Contract");
+    let currency = optional_text(payload, "currency").unwrap_or("EUR");
+    let cents = |k: &str| -> Result<Option<i64>, String> {
+        match payload.get(k) {
+            None | Some(Value::Null) => Ok(None),
+            Some(v) => match v.as_i64() {
+                Some(c) if c >= 0 => Ok(Some(c)),
+                _ => Err(format!("{k} must be a whole, non-negative number of cents")),
+            },
+        }
+    };
+    let value = cents("value_cents")?;
+    let annual = cents("annual_value_cents")?;
+    let term = match payload.get("term_months").and_then(Value::as_i64) {
+        Some(m) if (1..=120).contains(&m) => Some(m),
+        Some(_) => return Err("term_months must be 1 to 120".into()),
+        None => None,
+    };
+    let mut body =
+        format!("Draft contract with {party}: {title}.\nRequested by dealcraft ({marker}).\n");
+    if let Some(q) = optional_text(payload, "quote_number") {
+        body.push_str(&format!("Based on quote {q}.\n"));
+    }
+    if let Some(v) = value {
+        body.push_str(&format!(
+            "Value {} {currency} (net).\n",
+            Money::from_cents(v).format_de()
+        ));
+    }
+    if let Some(a) = annual {
+        body.push_str(&format!(
+            "Annual value {} {currency}.\n",
+            Money::from_cents(a).format_de()
+        ));
+    }
+    if let Some(m) = term {
+        body.push_str(&format!("Initial term {m} months.\n"));
+    }
+    if let Some(mail) = optional_text(payload, "counterparty_email") {
+        body.push_str(&format!("Contact {mail}.\n"));
+    }
+    body.push_str("This draft is not executed and it is not a qualified signature.\n");
+    let contract = ctx
+        .db
+        .create(
+            &NewContract {
+                title: format!("{title} ({marker})"),
+                counterparty: party.to_string(),
+                template: None,
+                values: BTreeMap::new(),
+                body,
+            },
+            &ctx.actor,
+            today(),
+        )
+        .map_err(e)?;
+    // The term stays in the text: the start date (and with it the term in the
+    // contract terms) is only known when the contract is signed.
+    if let (Some(a), "EUR") = (annual, currency) {
+        let terms = Terms {
+            annual_value_cents: Some(a),
+            ..Terms::default()
+        };
+        ctx.db.set_terms(&contract.number, &terms).map_err(e)?;
+    }
+    Ok(Some(contract.number))
+}
+
 fn required_text<'a>(payload: &'a Value, key: &str) -> Result<&'a str, String> {
     payload
         .get(key)
@@ -1149,7 +1230,7 @@ pub fn tools() -> Vec<Value> {
         tool("contract_risk_scan", "Deterministic DE/EN clause scan (liability, indemnity, auto-renewal, foreign venue/law, missing DPA, penalties, unilateral changes, exclusivity). Optional TOML rule file. Not legal advice.", json!({ "contract": c, "text": {"type":"string"}, "version": {"type":"integer"}, "rules_path": {"type":"string"} }), &[]),
         tool("contract_render", "Write the text as md (byte-identical to the sealed text), typ (Typst source) or pdf (needs the Typst CLI; fails clearly without it).", json!({ "contract": c, "format": {"type":"string","enum":["md","typ","pdf"]}, "path": {"type":"string"}, "version": {"type":"integer"} }), &["contract", "path"]),
         tool("contract_deadlines", "Notice deadlines and term ends of executed contracts within N days (default 90). emit=true sends each once to taskcraft as contract.deadline.", json!({ "within_days": {"type":"integer"}, "as_of": date, "emit": {"type":"boolean"} }), &[]),
-        tool("contract_drain_inbox", "Open one draft employment contract per hirecraft candidate.hired event. A repeated candidate is skipped. A payload without candidate_id or name is rejected.", json!({}), &[]),
+        tool("contract_drain_inbox", "Open one draft contract per hirecraft candidate.hired event (employment) and per dealcraft contract.requested event (customer contract with value, annual value and term). A repeated candidate or deal is skipped. A payload without candidate_id/name or deal_id/counterparty is rejected.", json!({}), &[]),
         tool("contract_demo_seed", "Fill an EMPTY database with labelled demo templates and three contracts (executed, risky draft, renegotiated).", json!({}), &[]),
     ]
 }

@@ -148,7 +148,7 @@ enum Cmd {
         #[arg(long)]
         emit: bool,
     },
-    /// Open draft contracts from hirecraft candidate.hired events.
+    /// Open draft contracts from hirecraft candidate.hired and dealcraft contract.requested events.
     DrainInbox,
     /// Fill an empty database with labelled demo data.
     DemoSeed,

@@ -69,7 +69,10 @@ pub const COVERAGE: &[(&str, &str)] = &[
     ),
     ("contract_render", "Contract page > Export (md, typ, pdf)"),
     ("contract_deadlines", "Deadlines view; Send to taskcraft"),
-    ("contract_drain_inbox", "Settings > Take new hires"),
+    (
+        "contract_drain_inbox",
+        "Settings > Take inbox (new hires, deals); bus panel",
+    ),
     ("contract_demo_seed", "Empty state; Settings > Demo data"),
 ];
 
@@ -1231,14 +1234,16 @@ impl ContractApp {
                     f.run_show("contract_status", json!({}));
                 }
                 if ui
-                    .button(f.t("Neueinstellung als Entwurf", "Take new hires"))
+                    .button(f.t(
+                        "Eingang \u{fc}bernehmen (Einstellungen, Deals)",
+                        "Take inbox (new hires, deals)",
+                    ))
+                    .on_hover_text(
+                        "hirecraft candidate.hired and dealcraft contract.requested become drafts",
+                    )
                     .clicked()
                 {
-                    f.run(
-                        f.t("Neueinstellung", "New hire"),
-                        "contract_drain_inbox",
-                        json!({}),
-                    );
+                    f.run(f.t("Eingang", "Inbox"), "contract_drain_inbox", json!({}));
                 }
                 if ui
                     .add_enabled(
@@ -1507,9 +1512,19 @@ impl SuiteApp for ContractApp {
     fn bus(&self) -> &Bus {
         &self.ctx.bus
     }
+    fn drain_tool(&self) -> Option<&'static str> {
+        Some("contract_drain_inbox")
+    }
+
     fn wiring(&self) -> Wiring {
         (
-            vec![],
+            vec![
+                ("candidate.hired", "hirecraft: draft employment contract"),
+                (
+                    "contract.requested",
+                    "dealcraft: draft customer contract for a deal",
+                ),
+            ],
             vec![
                 (
                     "contract.executed",

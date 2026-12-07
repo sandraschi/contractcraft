@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- A `contract.requested` event from dealcraft opens one customer contract draft per deal (`deal:D-<id>` in the title): value, annual value, term, quote number and contact in the text; the annual EUR value as contract term. The start date and initial term are set when the contract is signed.
+- The window declares its inbox (`candidate.hired`, `contract.requested`) for the bus panel; Settings > Take inbox covers both.
+
 ## 0.2.0 - 2026-11-11
 
 - A `candidate.hired` event from hirecraft opens one contract draft.

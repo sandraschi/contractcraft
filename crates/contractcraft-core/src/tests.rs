@@ -332,3 +332,64 @@ fn hired_event_opens_one_draft() {
         .unwrap();
     assert_eq!(failed.len(), 1);
 }
+
+#[test]
+fn contract_requested_by_dealcraft_opens_one_draft() {
+    let mut env = env("dealreq");
+    let c = &mut env.ctx;
+    let req = json!({
+        "deal_id": 7,
+        "title": "Wartung 2027",
+        "counterparty": "Mock Software GmbH",
+        "counterparty_email": "hannes@mock-software.example",
+        "value_cents": 1_200_000,
+        "annual_value_cents": 1_200_000,
+        "currency": "EUR",
+        "term_months": 24,
+        "quote_number": "Q-2026-001"
+    });
+    c.bus
+        .emit(
+            "dealcraft",
+            "contractcraft",
+            "contract.requested",
+            req.clone(),
+        )
+        .unwrap();
+    c.bus
+        .emit("dealcraft", "contractcraft", "contract.requested", req)
+        .unwrap();
+    c.bus
+        .emit(
+            "dealcraft",
+            "contractcraft",
+            "contract.requested",
+            json!({ "deal_id": 8 }),
+        )
+        .unwrap();
+    let result = call(c, "contract_drain_inbox", json!({})).unwrap();
+    assert_eq!(result["processed"], 3);
+    let failed: Vec<String> = c
+        .bus
+        .history("contractcraft", craft_biz::bus::EventState::Failed, 10)
+        .unwrap()
+        .into_iter()
+        .filter_map(|e| e.error)
+        .collect();
+    assert_eq!(result["rejected"], 1, "{result} {failed:?}");
+    let created = result["created"].as_array().unwrap();
+    assert_eq!(created.len(), 1, "the same deal opens one draft");
+    let contract = c.db.contract(created[0].as_str().unwrap()).unwrap();
+    assert_eq!(contract.status, Status::Draft);
+    assert_eq!(contract.counterparty, "Mock Software GmbH");
+    assert!(contract.title.contains("deal:D-7"), "{}", contract.title);
+    let body = c.db.version(&contract, None).unwrap().body;
+    assert!(body.contains("Q-2026-001"), "{body}");
+    assert!(body.contains("12.000,00 EUR"), "{body}");
+    assert_eq!(contract.terms.annual_value_cents, Some(1_200_000));
+    assert!(body.contains("Initial term 24 months"), "{body}");
+    assert_eq!(
+        contract.terms.initial_months, None,
+        "set once a start date is known"
+    );
+}
