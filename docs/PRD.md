@@ -1,5 +1,17 @@
 # contractcraft PRD
 
+## Part 1: What ContractCraft Is (For Founders & Friends)
+
+Small businesses sign dozens of important agreements — client service contracts, non-disclosure agreements, advisor mandates, employment drafts, and data-processing agreements — and then lose track of them in random folders until a surprise auto-renewal hits three days too late.
+
+**ContractCraft** keeps your contract templates, active drafts, redline changes, and notice deadlines in one local workspace. It runs a transparent, rule-based risk check on clauses (flagging missing data-processing terms or awkward liability language), creates tamper-evident seals when a version is finalized, and warns you well before cancellation or renewal deadlines arrive.
+
+**What ContractCraft deliberately does not do:** It is not a substitute for a qualified lawyer, and it does not legally sign or send contracts on your behalf without your explicit action.
+
+---
+
+## Part 2: Engineering & Acceptance Specification
+
 ## What it is
 
 Contract templates, a review workflow, redlines, a deterministic clause risk scan, tamper-evident seals and notice deadlines for a small Austrian business. Pure Rust, ArtCraft pattern. Suite plan: `BACKOFFICE_CRAFT_SUITE.md`, section 4.5.
