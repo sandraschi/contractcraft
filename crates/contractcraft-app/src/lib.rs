@@ -981,7 +981,10 @@ impl ContractApp {
                         "Send to taskcraft (90 days)",
                     ),
                 )
-                .on_hover_text("contract.deadline events, once per deadline")
+                .on_hover_text(f.t(
+                    "contract.deadline-Ereignisse, eines pro Frist",
+                    "contract.deadline events, once per deadline",
+                ))
                 .clicked()
                 {
                     f.run_show(
@@ -1230,7 +1233,7 @@ impl ContractApp {
                 ));
             });
             ui.horizontal(|ui| {
-                if ui.button("Status").clicked() {
+                if ui.button(f.t("Status", "Status")).clicked() {
                     f.run_show("contract_status", json!({}));
                 }
                 if ui
@@ -1238,9 +1241,10 @@ impl ContractApp {
                         "Eingang \u{fc}bernehmen (Einstellungen, Deals)",
                         "Take inbox (new hires, deals)",
                     ))
-                    .on_hover_text(
+                    .on_hover_text(f.t(
+                        "hirecraft candidate.hired und dealcraft contract.requested werden zu Entwürfen",
                         "hirecraft candidate.hired and dealcraft contract.requested become drafts",
-                    )
+                    ))
                     .clicked()
                 {
                     f.run(f.t("Eingang", "Inbox"), "contract_drain_inbox", json!({}));
@@ -1250,7 +1254,7 @@ impl ContractApp {
                         self.rows.is_empty(),
                         egui::Button::new(f.t("Demo-Daten laden", "Load demo data")),
                     )
-                    .on_disabled_hover_text("only on an empty database")
+                    .on_disabled_hover_text(f.t("nur bei leerer Datenbank", "only on an empty database"))
                     .clicked()
                 {
                     f.run(
@@ -1547,7 +1551,12 @@ impl SuiteApp for ContractApp {
         self.open(key);
     }
     fn status_info(&self) -> String {
-        format!("{}  |  {} contracts", self.db, self.rows.len())
+        let word = if craft_biz_ui::catalog::german() {
+            "Verträge"
+        } else {
+            "contracts"
+        };
+        format!("{}  |  {} {word}", self.db, self.rows.len())
     }
     fn smoke_tool(&self) -> &'static str {
         "contract_status"
