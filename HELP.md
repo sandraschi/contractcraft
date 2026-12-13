@@ -1,3 +1,94 @@
+# ContractCraft Help
+
+## Get Started
+
+ContractCraft keeps contract templates, drafts, versions, a clause risk scan, tamper-evident
+seals and notice deadlines for a small Austrian business. The risk scan is **not legal advice**
+and the seal is **not** a legally binding electronic signature.
+
+### First steps
+
+1. **Start it** with `start.bat` (or `contractcraft-app --demo` to load demo data into an empty
+   database).
+2. **Look at the Pipeline**: every contract is a card in its status column.
+3. **Make a contract from a template**: Templates, then Use template; the form is prefilled.
+4. **Check the text** with Risk check, then move the card through review to pending signature.
+5. **Seal the version and execute it**, then set the terms so the notice deadline shows.
+
+## Functions
+
+- **Templates** with declared `{{placeholders}}`, versioned.
+- **Drafts** from a template or a file; every text change is a new version.
+- **Risk scan**: 9 default German and English rules, or your own TOML rules.
+- **Redline**: compare two versions, with the change in risk.
+- **Workflow**: an enforced status machine from draft to executed, terminated or cancelled.
+- **Seals**: Ed25519 seals of a version; verify a seal or an exported copy.
+- **Terms and deadlines**: start, term, renewal, notice; the last notice day is computed.
+- **Export** as Markdown, Typst or PDF (PDF needs the Typst CLI).
+
+## Usage (GUI, CLI & MCP)
+
+### In the window
+
+Drag a card on the Pipeline to move a contract; a refused drop says why. Double-click a card to
+open the contract page with its text, versions, terms and seals. The section "In the window"
+below lists every action.
+
+### CLI
+
+```powershell
+contractcraft draft "Kaufvertrag Laptop" "Anna Mockova" --file D:\Temp\kauf.md
+contractcraft scan C-2026-004
+contractcraft deadlines --days 90
+```
+
+Add `--json` for machine-readable output; `contractcraft <command> --help` lists all options.
+
+### MCP
+
+`contractcraft mcp` serves every command as a tool (`contract_draft`, `contract_risk_scan`,
+`contract_seal`, `contract_deadlines` and the rest; full list in `docs/TOOLS.md`). Agent actions
+are logged with the actor `agent`.
+
+## Tips & Tricks
+
+- Use Risk check on a contract you received before you sign it.
+- Declare every placeholder; a typo in `--set` is an error, not a silent blank.
+- `deadlines --emit` sends each deadline to TaskCraft once, so running it again is safe.
+- Keep your own risk rules in a TOML file and pass `--rules`.
+- Ctrl+K opens the command palette with every tool.
+
+## Common Pitfalls & Safety
+
+- **Not legal advice.** The scan points a reviewer at clauses; have a lawyer read what matters.
+- **The seal key** is `seal.key` next to the database (or `--key`). Whoever has it can seal; keep
+  it out of shared backups.
+- **Executed means fixed.** Text changes only in draft; terms are fixed after execution;
+  versions and seals cannot be changed.
+- **Terminating or cancelling needs a reason**, and it stays in the record.
+- **The MCP server only reads and writes files** in folders allowed with `--allow-path`.
+- **One database file**: `%LOCALAPPDATA%\contractcraft\contractcraft.db` (or `CONTRACTCRAFT_DB`).
+
+## Planned Extensions
+
+From `docs/PRD.md` and `docs/TIERED_PLAN.md` (as of 2026-12-13):
+
+- The seal key in the Windows Credential Manager instead of a plain file.
+- The full eight-menu bar (View, Commands and the rest) and the five-dialog Help suite; v0.2.0
+  uses the suite frame without a menu bar.
+- Navigation that follows the fleet pattern, a glyph check, `--smoke` parity and a standalone
+  NSIS installer.
+
+## Other Crafts
+
+- **TaskCraft** receives notice deadlines as tasks (`deadlines --emit`, or Send to taskcraft).
+- **GainCraft** is told when a contract is executed (account value and deadlines).
+- **SMBCraft** embeds ContractCraft and drafts contracts in it.
+
+## Reference
+
+The task guide that follows was the whole of this file before 2026-12-13 and is kept as it was.
+
 # contractcraft help
 
 Task-oriented guide. Every command also exists as an MCP tool ([docs/TOOLS.md](docs/TOOLS.md)); add `--json` for machine-readable output; `contractcraft <command> --help` lists all options.
