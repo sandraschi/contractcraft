@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Docs (2026-12-14): planned shareholder loan template `gesellschafterdarlehen-at`, risk rules and `loan.requested` / `loan.executed` events for the Verrechnungskonto watch (Austrian § 8 Abs. 2a KStG). PRD Next item 4, README honest list. Design only; no code changed.
+
 - Security (2026-12-12): `ed25519-dalek` 2 to 3, which moves `curve25519-dalek` from 4.1.3 to
   5.1.0 and clears RUSTSEC-2026-0620 (AVX-512 scalar multiplication bug; only reachable on a
   nightly build with an AVX-512 CPU, which the fleet does not ship). Existing seals stay valid:

@@ -61,6 +61,7 @@ Contract templates, a review workflow, redlines, a deterministic clause risk sca
 1. Install Typst; add a PDF test that runs when the CLI is present.
 2. Window: side-by-side redline, deadline calendar view, menu bar per the fleet standard.
 3. Lawyer review of the rule set; rules for Gewährleistung waivers and payment terms.
+4. Shareholder loan for the Verrechnungskonto watch (Austrian § 8 Abs. 2a KStG, from fiscal years ending in 2027): template `gesellschafterdarlehen-at` with strict variables (principal, rate, interest dates, term, repayment plan, security, Bonitaet statement); risk rules for rate 0 or missing, no end date, no repayment plan, no security clause, signing after the next Stichtag, principal too small to bring the balance under EUR 50,000; a "seal by Stichtag minus 7 days" deadline to taskcraft; `loan.requested` opens a draft, `loan.executed` sends the terms and seal hash to buchcraft and smbcraft. The template carries the usual disclaimer: a starting point for the Steuerberater or lawyer, not a verdict on fremdueblichkeit. Suite design: `specs/2026-12-14-gesellschafter-verrechnungskonto-design.md` in mcp-central-docs.
 
 ## UI/UX Architecture & Menu Bar Standard
 

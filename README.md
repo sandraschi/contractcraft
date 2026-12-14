@@ -105,3 +105,4 @@ Needs `../craft-biz` checked out next to this repo.
 - Seal key is a plain file, not Windows Credential Manager yet.
 - No QES / ID Austria / A-Trust signatures; parties still sign outside the app.
 - No word-level redline (line level only); no DOCX import.
+- No shareholder loan template yet. Planned (2026-12-14): template `gesellschafterdarlehen-at` for converting an Austrian GmbH shareholder's Verrechnungskonto into a fremdueblich loan before the Bilanzstichtag (§ 8 Abs. 2a KStG), risk rules for missing interest, end date, repayment plan or security and for signing after the Stichtag, and a `loan.executed` event with the structured terms for buchcraft's loan register. Design: `mcp-central-docs/projects/craft-fleet-expansion/specs/2026-12-14-gesellschafter-verrechnungskonto-design.md`, section 4.3.
