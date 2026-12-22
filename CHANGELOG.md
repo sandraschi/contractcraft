@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 - 2026-12-22
+
+- Window: eleven skins, and a tabbed Help Center with readable tables and links (craft-biz v0.3.7).
+- MIT and Apache-2.0 licence files; the source builds from a fresh clone, without a craft-biz checkout beside it.
+- Installer: asks you to close a running app before installing or uninstalling.
 
 - Docs (2026-12-14): planned shareholder loan template `gesellschafterdarlehen-at`, risk rules and `loan.requested` / `loan.executed` events for the Verrechnungskonto watch (Austrian § 8 Abs. 2a KStG). PRD Next item 4, README honest list. Design only; no code changed.
 

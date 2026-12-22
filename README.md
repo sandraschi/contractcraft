@@ -13,7 +13,7 @@
 
 Contract templates, review workflow, redlines, a clause risk scan, tamper-evident seals and notice deadlines for a small Austrian business. One SQLite file, one binary that is both CLI and MCP server. Part of the back-office craft suite (replaces Word templates in a folder, ad-hoc review mails and the "when can we cancel this?" spreadsheet).
 
-Status: **v0.2.0** (store + CLI + MCP + desktop window + embeddable `contractcraft-app` lib + NSIS installer & `.mcpb` bundle published on GitHub Releases, tested). Synthetic demo data only. **Not legal advice**: the risk scan points a human reviewer at clauses, nothing more.
+Status: **v0.3.0** (store + CLI + MCP + desktop window + embeddable `contractcraft-app` lib + NSIS installer & `.mcpb` bundle published on GitHub Releases, tested). Synthetic demo data only. **Not legal advice**: the risk scan points a human reviewer at clauses, nothing more.
 
 - How to use it day to day: [HELP.md](HELP.md)
 - What it is for and where it stops: [docs/PRD.md](docs/PRD.md)
