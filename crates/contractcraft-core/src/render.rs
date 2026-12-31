@@ -89,7 +89,13 @@ pub fn to_typst(title: &str, number: &str, body: &str) -> String {
 /// Run `typst compile src out`. A missing binary gives an install hint, never a fake file.
 pub fn compile_pdf(src: &Path, out: &Path) -> Result<(), String> {
     let bin = typst_bin();
-    let res = Command::new(&bin).arg("compile").arg(src).arg(out).output();
+    let mut cmd = Command::new(&bin);
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        cmd.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
+    }
+    let res = cmd.arg("compile").arg(src).arg(out).output();
     match res {
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Err(format!(
             "PDF needs the Typst CLI ({bin} not found). Install it (winget install --id Typst.Typst) or set CONTRACTCRAFT_TYPST; md and typ output work without it."
