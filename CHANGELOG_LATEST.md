@@ -1,6 +1,10 @@
-# ContractCraft v0.3.1
+# ContractCraft v0.3.2
 
 **Pre-release**, because the README has no Implemented / Partial / Planned feature matrix yet.
+
+## New in 0.3.2
+
+- Fixed: Copy and paste work with other programs, and web links open in the browser. Before, neither did. Languages such as Japanese and Chinese show up properly.
 
 ## New in 0.3.1
 
@@ -19,11 +23,11 @@
 
 ## Downloads (Windows x64)
 
-- `contractcraft-0.3.1-setup.exe`: installer for your user account, no admin rights needed.
+- `contractcraft-0.3.2-setup.exe`: installer for your user account, no admin rights needed.
 - `contractcraft-app.exe`: the desktop window.
 - `contractcraft.exe`: command line and MCP server.
-- `contractcraft-v0.3.1.mcpb`: extension for Claude Desktop.
-- `contractcraft-0.3.1-windows-x64-portable.zip`: the same programs in one folder.
+- `contractcraft-v0.3.2.mcpb`: extension for Claude Desktop.
+- `contractcraft-0.3.2-windows-x64-portable.zip`: the same programs in one folder.
 - `SHA256SUMS.txt`: checksums.
 
 The files are not code-signed. If Windows SmartScreen warns, choose More info > Run anyway.
